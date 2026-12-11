@@ -1,0 +1,5 @@
+{
+  "timestamp": "2026-12-01T10:15:30.000+0500",
+  "rule": {"id": "5710", "level": 10, "description": "sshd: attempt to login using a non-existent user", "groups": ["syslog", "sshd", "authentication_failed"]},
+  "agent": {"id": "003", "name": "web-01", "ip": "10.0.1.10"}
+}

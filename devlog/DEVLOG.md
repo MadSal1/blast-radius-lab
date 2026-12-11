@@ -10,4 +10,7 @@ Times are in minutes. Record real values only.
 
 | # | Date | Task | Acceptance criteria | AI tool and model | Approach | Context provided | T_impl | T_verif | T_corr | Defects found | Decision and verification |
 |---|------|------|---------------------|-------------------|----------|------------------|--------|---------|--------|---------------|---------------------------|
-| 1 | | | | | | | | | | | |
+| 1 | 2026-12-11 | Initial prototype: alert loader/validator, severity scoring, topology graph, report generator, CLI, dev tests | AC-1..AC-10 | Claude, Sonnet 5.5 (claude-sonnet-5-5) | Code Generation | README (spec, formats, formula), docs/requirements.md, project structure, topology and alert samples | TODO | TODO | TODO | 0 (15 dev tests passed on the first run; extra manual probe of timestamp/type validation found nothing) | Accepted after running tests/dev (15 passed) and a manual probe; AC-11 checked by test |
+
+Note: T_impl, T_verif, T_corr must be filled in by the student from real measurements.
+Note: the first draft of the acceptance criteria and test cases was prepared in the same AI session as the prototype; the student reviewed and finalized them (record the time in docs/requirements.md).

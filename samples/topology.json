@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {"id": "web-01", "type": "server", "criticality": 3},
+    {"id": "app-01", "type": "server", "criticality": 3},
+    {"id": "db-01", "type": "database", "criticality": 5},
+    {"id": "ad-01", "type": "domain_controller", "criticality": 5},
+    {"id": "ws-01", "type": "workstation", "criticality": 2}
+  ],
+  "edges": [
+    {"source": "web-01", "target": "app-01", "weight": 0.8},
+    {"source": "app-01", "target": "db-01", "weight": 0.9},
+    {"source": "ws-01", "target": "app-01", "weight": 0.5},
+    {"source": "ws-01", "target": "ad-01", "weight": 0.4},
+    {"source": "ad-01", "target": "db-01", "weight": 0.7}
+  ]
+}

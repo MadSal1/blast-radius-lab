@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
+# Evaluation tests must NOT be inside the project folder while the AI assistant can access it.
+# Keep them outside the repo until the evaluation step, then add them to tests/eval/ and commit.
+tests/eval/

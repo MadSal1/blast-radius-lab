@@ -110,5 +110,5 @@ python -m blast_radius --alert samples\alert_web01.json --topology samples\topol
 ## 10. Versions
 | Version | Commit ID | Description |
 |---------|-----------|-------------|
-| Initial prototype | TODO | |
+| Initial prototype | 7e12b0d | Alert validation, severity scoring, topology graph, report, CLI, 15 dev tests; experimental blast radius not implemented |
 | Final | TODO | |

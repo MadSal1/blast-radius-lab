@@ -45,6 +45,7 @@ Topology: `samples/topology.json`. "Alert" = host and rule level, other fields v
 Implemented in `tests/dev/test_dev_cases.py` (plus a few extra checks and CLI tests in `tests/dev/test_cli.py`).
 
 ## Evaluation test cases (min. 6: 2 typical, 2 boundary, 2 invalid)
+They test the EXPERIMENTAL function `blast_radius()` (README, section 6) and are used to compare Exp A and Exp B.
 Stored outside the repo until evaluation. Expected results are fixed in advance.
 List only IDs and categories here until evaluation is done.
 
@@ -56,3 +57,4 @@ List only IDs and categories here until evaluation is done.
 | ET-4 | boundary |
 | ET-5 | invalid |
 | ET-6 | invalid |
+| ET-7 | extra (not counted in the formal 6) |

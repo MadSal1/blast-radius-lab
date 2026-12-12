@@ -67,15 +67,31 @@ Alert loading and validation, severity scoring, topology loading and validation 
 neighbour lookup, text/JSON report, CLI.
 
 ## 6. Experimental functionality (Week 2, NOT implemented in the initial version)
-`blast_radius(graph, source, initial_risk, decay=0.7, threshold=0.1, max_hops=3) -> dict[str, float]`
-in a new module `blast_radius/blast_radius.py`. Spec used for the experiment:
-- `risk(source) = initial_risk`, where `initial_risk = severity score / 100`
-- for an edge `u -> v`: `candidate = risk(u) * weight(u, v) * decay`
+Module `src/blast_radius/blast_radius.py` with one function:
+
+```python
+def blast_radius(graph, source, initial_risk, decay=0.7, threshold=0.1, max_hops=3) -> dict[str, float]
+```
+- `graph` is an `InfrastructureGraph` (section 4); only `has_node(id)` and `neighbors(id)` are needed.
+- `source` is the id of the compromised node; `initial_risk` in [0, 1] is the risk of the source
+  (in the report it is `severity score / 100`).
+
+Calculation:
+- `risk(source) = initial_risk`
+- for an edge `u -> v` with weight `w`: `candidate = risk(u) * w * decay`
 - the risk of a node is the maximum candidate over all paths of at most `max_hops` edges
-- nodes with `risk < threshold` are not included; the source is always included
-- cycles must not cause infinite loops
-- the report additionally gets `blast_radius` (node -> risk) and
-  `blast_score = sum(risk(v) * criticality(v))`
+- a node is included in the result only if `risk >= threshold` (equality is included);
+  the source is always included with `initial_risk`, even if it is below the threshold
+- cycles must not cause infinite loops and must not change the result of the formula above
+- the result is a dict `node id -> risk` (plain floats, not rounded)
+
+Errors:
+- `source` not in the graph: `UnknownNodeError` (from `blast_radius.errors`)
+- `initial_risk` outside [0, 1], `decay` outside (0, 1], `threshold` outside [0, 1],
+  `max_hops` not an integer or negative: `ValueError`
+
+Integration into the report (`blast_radius` and `blast_score = sum(risk(v) * criticality(v))`
+fields) is done only in the final step, after the better solution is chosen.
 
 None of this exists in the initial version (verified by acceptance criterion AC-11).
 

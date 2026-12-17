@@ -1,0 +1,16 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\blast-radius-lab\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\Desktop\blast-radius-lab
+configfile: pytest.ini
+collecting ... collected 7 items
+
+tests/eval/test_eval_cases.py::test_et1_typical_two_paths_take_maximum PASSED [ 14%]
+tests/eval/test_eval_cases.py::test_et2_typical_chain PASSED             [ 28%]
+tests/eval/test_eval_cases.py::test_et3_boundary_risk_equal_to_threshold_is_included PASSED [ 42%]
+tests/eval/test_eval_cases.py::test_et4_boundary_max_hops_1 PASSED       [ 57%]
+tests/eval/test_eval_cases.py::test_et5_invalid_unknown_source PASSED    [ 71%]
+tests/eval/test_eval_cases.py::test_et6_invalid_initial_risk_above_1 PASSED [ 85%]
+tests/eval/test_eval_cases.py::test_et7_extra_cycle_terminates PASSED    [100%]
+
+============================== 7 passed in 0.19s ==============================

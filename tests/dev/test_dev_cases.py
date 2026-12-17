@@ -84,8 +84,3 @@ def test_level_out_of_range_rejected(make_alert):
     for bad in (-1, 16):
         with pytest.raises(AlertValidationError):
             parse_alert(make_alert(level=bad))
-
-
-def test_experimental_functionality_not_implemented():
-    with pytest.raises(ImportError):
-        import blast_radius.blast_radius  # noqa: F401

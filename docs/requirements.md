@@ -28,7 +28,8 @@ Record the date and time when the list was finalized: TODO (fill in the real tim
 | AC-8 | An alert from a host missing in the topology does not crash: default criticality 3, empty neighbours, `known_in_topology = false` | Alert with unknown host |
 | AC-9 | The JSON report is valid JSON and byte-identical for identical input | Render twice, parse and compare |
 | AC-10 | CLI exits 0 and prints the report on valid input; on unreadable file or invalid JSON/content it exits 2, writes `error: ...` to stderr and prints nothing to stdout | Run the CLI as a subprocess |
-| AC-11 | The experimental blast radius functionality is not present: module `blast_radius.blast_radius` cannot be imported and the report has no `blast_radius` key | Import check, report keys |
+| AC-11 | (initial version 7e12b0d only) The experimental blast radius functionality is not present: module `blast_radius.blast_radius` cannot be imported and the report has no `blast_radius` key | Import check, report keys |
+| AC-12 | (final version) `blast_radius()` follows README section 6 (max over paths, decay, threshold inclusive, hop limit, errors) and the report contains `blast_radius` and `blast_score` | Evaluation tests ET-1..ET-7, dev tests in `tests/dev/test_blast_radius.py` |
 
 ## Development test cases (min. 6: 2 typical, 2 boundary, 2 invalid)
 Topology: `samples/topology.json`. "Alert" = host and rule level, other fields valid.

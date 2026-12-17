@@ -23,3 +23,9 @@ Notes
 - Chart: `docs/results_chart.png`.
 
 ![Exp A vs Exp B](../docs/results_chart.png)
+
+## Selected solution
+Exp B was selected and integrated (final version). Correctness is equal (7/7, 0 defects, identical results on 900 parameter
+combinations in an additional comparison that is not part of the fixed evaluation set), so the choice is qualitative: the Exp B code follows
+the project conventions (annotations, `from __future__ import annotations`, error message format of `graph.py`) and a simple
+round-based relaxation that is easy to read and verify. The original Exp A and Exp B files are kept unchanged in `experiments/`.

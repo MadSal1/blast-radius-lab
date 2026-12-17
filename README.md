@@ -65,8 +65,9 @@ A host that is not in the topology gets the default criticality 3 and no neighbo
 ## 5. Initial functionality (Week 1)
 Alert loading and validation, severity scoring, topology loading and validation with direct
 neighbour lookup, text/JSON report, CLI.
+The final version (Week 2) additionally contains the blast radius calculation (section 6), integrated into the report.
 
-## 6. Experimental functionality (Week 2, NOT implemented in the initial version)
+## 6. Experimental functionality (Week 2; NOT implemented in the initial version 7e12b0d, implemented in the final version)
 Module `src/blast_radius/blast_radius.py` with one function:
 
 ```python
@@ -90,10 +91,13 @@ Errors:
 - `initial_risk` outside [0, 1], `decay` outside (0, 1], `threshold` outside [0, 1],
   `max_hops` not an integer or negative: `ValueError`
 
-Integration into the report (`blast_radius` and `blast_score = sum(risk(v) * criticality(v))`
-fields) is done only in the final step, after the better solution is chosen.
+Integration into the report (final version): fields `blast_radius` (list of `{id, risk}` sorted by risk descending,
+risk rounded to 4 decimals, initial risk = severity score / 100) and
+`blast_score = sum(risk(v) * criticality(v))` (rounded to 4 decimals). A host that is not in the topology gets
+`blast_radius = []` and `blast_score = 0.0`.
 
-None of this exists in the initial version (verified by acceptance criterion AC-11).
+None of this exists in the initial version (acceptance criterion AC-11 applies to it). The implementation was chosen
+from two AI-generated solutions (Exp A and Exp B); see `experiments/RESULTS.md`. The selected one is Exp B.
 
 ## 7. Technologies and constraints
 Python 3.x (developed on 3.13), pytest, Git. Standard library only at runtime. No paid

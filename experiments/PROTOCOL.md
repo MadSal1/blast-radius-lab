@@ -10,4 +10,4 @@
 ## Exp B (extended context): Exp A content + relevant source code, existing interfaces, development tests
 
 ## Results
-Fill in only with measured data.
+See `experiments/RESULTS.md` (measured data) and `experiments/exp_A|exp_B/eval_result.txt`.

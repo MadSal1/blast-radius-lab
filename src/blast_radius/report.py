@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from .alerts import Alert
+from .blast_radius import blast_radius
 from .graph import InfrastructureGraph
 from .scoring import DEFAULT_CRITICALITY, severity_label, severity_score
 
@@ -20,6 +21,13 @@ def build_report(alert: Alert, graph: InfrastructureGraph) -> dict:
         criticality, node_type, neighbors = DEFAULT_CRITICALITY, None, []
 
     score = severity_score(alert.rule_level, criticality)
+    if known:
+        risks = blast_radius(graph, alert.agent_name, score / 100)
+        blast = [{"id": n, "risk": round(r, 4)}
+                 for n, r in sorted(risks.items(), key=lambda kv: (-kv[1], kv[0]))]
+        blast_score = round(sum(r * graph.get_node(n).criticality for n, r in risks.items()), 4)
+    else:
+        blast, blast_score = [], 0.0
     return {
         "alert": {
             "timestamp": alert.timestamp,
@@ -35,6 +43,8 @@ def build_report(alert: Alert, graph: InfrastructureGraph) -> dict:
         },
         "severity": {"score": score, "label": severity_label(score)},
         "direct_neighbors": neighbors,
+        "blast_radius": blast,
+        "blast_score": blast_score,
     }
 
 
@@ -58,4 +68,10 @@ def render_text(report: dict) -> str:
         lines += [f"  - {n['id']} (weight {n['weight']})" for n in report["direct_neighbors"]]
     else:
         lines.append("  (none)")
+    lines.append("Blast radius (risk, source included):")
+    if report["blast_radius"]:
+        lines += [f"  - {n['id']}: {n['risk']}" for n in report["blast_radius"]]
+    else:
+        lines.append("  (not available: host is not in topology)")
+    lines.append(f"Blast score: {report['blast_score']}")
     return "\n".join(lines)

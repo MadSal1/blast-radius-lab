@@ -1,4 +1,4 @@
-# Experiment protocol (fill in before running)
+# Experiment protocol
 
 - Same AI model in both sessions: Claude Sonnet 5.5 (claude-sonnet-5-5)
 - Same starting project version (commit ID): e4a7ac5 (prototype 7e12b0d + refined spec of the experimental function, prompts prepared)

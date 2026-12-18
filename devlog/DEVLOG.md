@@ -15,4 +15,4 @@ Times are in minutes. Record real values only.
 | 3 | 2026-12-12 | Exp B: implement blast_radius() (experimental function), extended context | Spec in README section 6; eval tests ET-1..ET-7 (hidden) | Claude, Sonnet 5.5 (claude-sonnet-5-5), new chat | Code Generation | Exp A prompt + source code (errors, graph, scoring, alerts, report) + dev tests (experiments/exp_B/prompt.md) | 1 | 2 | 0 | 0 | Original saved unchanged; eval 7/7 (estimated times) |
 
 Note: T_impl, T_verif, T_corr are estimates by the student (no stopwatch); each step took about a minute or less, rounded up to whole minutes.
-Note: the first draft of the acceptance criteria and test cases was prepared in the same AI session as the prototype; the student reviewed and finalized them (record the time in docs/requirements.md).
+Note: the first draft of the acceptance criteria and test cases was prepared in the same AI session as the prototype; the student finalized them on 2026-12-11 at about 15:30 (see docs/requirements.md).

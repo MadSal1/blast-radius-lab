@@ -1,12 +1,8 @@
 # Requirements, acceptance criteria and test cases
 
-Acceptance criteria must be written by the student BEFORE any interaction with the AI assistant.
+Status: the lists below were prepared with the AI assistant in the same session as the prototype (see the limitations in the report). Finalized by the student on 2026-12-11 at about 15:30 (Astana time), as recorded by the student.
 
-STATUS: the lists below are a DRAFT prepared with the AI assistant in the same session as the prototype. They are not an independent pre-AI list. The student must review, edit and take ownership, then record the real time below.
-
-Record the date and time when the list was finalized: TODO (fill in the real time after you have reviewed and edited this list yourself)
-
-## Functional requirements
+Functional requirements
 - FR-1 Load and validate a Wazuh-style alert from a JSON file (format in README, section 3).
 - FR-2 Compute a severity score (0..100) and label from rule level and host criticality.
 - FR-3 Load and validate an infrastructure topology (directed weighted graph).

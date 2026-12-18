@@ -20,7 +20,7 @@ Record the date and time when the list was finalized: TODO (fill in the real tim
 |----|-----------|-------------------|
 | AC-1 | A valid alert file is loaded; rule id, level, description, timestamp and agent name are available in the result | Load the sample alert, compare fields |
 | AC-2 | An alert with a missing required field, a wrong type, or `rule.level` outside 0..15 is rejected with `AlertValidationError` whose message names the field | Feed invalid alerts, check exception and message |
-| AC-3 | Severity score = min(100, level/15*100*factor(criticality)), rounded to 1 decimal, always in [0, 100] | Compare against hand-computed values incl. level 0 and level 15 on criticality 5 |
+| AC-3 | Severity score = `min(100, level / 15 * 100 * factor(criticality))`, rounded to 1 decimal, always in [0, 100] | Compare against hand-computed values incl. level 0 and level 15 on criticality 5 |
 | AC-4 | Label is low for score < 30, medium for 30 <= score < 60, high for 60 <= score < 85, critical for >= 85 (thresholds inclusive at the lower bound) | Scores exactly at 30.0, 60.0, 85.0 |
 | AC-5 | A topology with a duplicate node id, an edge to an unknown node, a self-loop, weight outside (0, 1] or criticality outside 1..5 is rejected with `TopologyValidationError` | Feed each invalid topology |
 | AC-6 | `neighbors(node)` returns direct outgoing neighbours with weights, sorted by id; empty list if none; `UnknownNodeError` for an id not in the graph | Query nodes of the sample topology |
